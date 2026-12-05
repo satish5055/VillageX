@@ -1,0 +1,54 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<c:set var="vxMenuLinks">
+    <div class="vx-dash-nav-label">Vendor Portal</div>
+    <nav class="nav flex-column gap-1 vx-dash-nav mb-3">
+        <a class="nav-link ${param.active == 'dashboard' ? 'active' : ''}" href="${pageContext.request.contextPath}/vendor/dashboard">
+            <i class="bi bi-speedometer2"></i><span>Overview</span>
+        </a>
+        <a class="nav-link ${param.active == 'products' ? 'active' : ''}" href="${pageContext.request.contextPath}/vendor/products">
+            <i class="bi bi-box-seam"></i><span>My Products</span>
+        </a>
+        <a class="nav-link ${param.active == 'addProduct' ? 'active' : ''}" href="${pageContext.request.contextPath}/vendor/products?action=new">
+            <i class="bi bi-plus-circle"></i><span>Add Product</span>
+        </a>
+        <a class="nav-link ${param.active == 'orders' ? 'active' : ''}" href="${pageContext.request.contextPath}/vendor/orders">
+            <i class="bi bi-receipt"></i><span>Orders</span>
+        </a>
+        <a class="nav-link" href="${pageContext.request.contextPath}/vendor/products#inventory">
+            <i class="bi bi-boxes"></i><span>Inventory</span>
+        </a>
+        <a class="nav-link ${param.active == 'sales' ? 'active' : ''}" href="${pageContext.request.contextPath}/vendor/sales">
+            <i class="bi bi-cash-coin"></i><span>Earnings</span>
+        </a>
+        <a class="nav-link ${param.active == 'bizProfile' ? 'active' : ''}" href="${pageContext.request.contextPath}/vendor/profile">
+            <i class="bi bi-building"></i><span>Business Profile</span>
+        </a>
+    </nav>
+    <div class="vx-dash-nav-label">Services &amp; Account</div>
+    <nav class="nav flex-column gap-1 vx-dash-nav">
+        <a class="nav-link ${param.active == 'services' ? 'active' : ''}" href="${pageContext.request.contextPath}/vendor/services">
+            <i class="bi bi-tools"></i><span>Local Services</span>
+        </a>
+        <a class="nav-link ${param.active == 'jobs' ? 'active' : ''}" href="${pageContext.request.contextPath}/vendor/jobs">
+            <i class="bi bi-briefcase"></i><span>Jobs &amp; Training</span>
+        </a>
+        <a class="nav-link ${param.active == 'profile' ? 'active' : ''}" href="${pageContext.request.contextPath}/profile">
+            <i class="bi bi-person"></i><span>Owner Profile</span>
+        </a>
+        <a class="nav-link ${param.active == 'password' ? 'active' : ''}" href="${pageContext.request.contextPath}/change-password">
+            <i class="bi bi-shield-lock"></i><span>Change Password</span>
+        </a>
+    </nav>
+</c:set>
+
+<aside class="vx-dash-sidebar d-none d-lg-block">
+    <div class="vx-dash-sidebar-sticky">${vxMenuLinks}</div>
+</aside>
+<div class="offcanvas offcanvas-start d-lg-none" tabindex="-1" id="vxDashDrawer" aria-labelledby="vxDashDrawerLabel">
+    <div class="offcanvas-header border-bottom">
+        <h6 class="offcanvas-title fw-bold" id="vxDashDrawerLabel">Vendor Workspace</h6>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">${vxMenuLinks}</div>
+</div>

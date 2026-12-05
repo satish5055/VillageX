@@ -1,0 +1,27 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<form method="get" action="${pageContext.request.contextPath}/products" class="vx-hero-search-dock">
+    <div class="row g-1 align-items-center">
+        <div class="col-sm-4 border-sm-end">
+            <select name="village" class="form-select" aria-label="Select Village">
+                <option value="">All Villages</option>
+                <c:forEach var="v" items="${requestScope.navVillages}">
+                    <option value="${fn:escapeXml(v.villageName)}"
+                            ${sessionScope.selectedVillage == v.villageName ? 'selected' : ''}>
+                        <c:out value="${v.villageName}"/>
+                    </option>
+                </c:forEach>
+            </select>
+        </div>
+        <div class="col-sm-5">
+            <input type="search" name="q" value="${fn:escapeXml(param.q)}" class="form-control"
+                   placeholder="Search seeds, dairy, crafts, shops...">
+        </div>
+        <div class="col-sm-3 d-grid">
+            <button type="submit" class="btn btn-vx-orange py-2">
+                <i class="bi bi-search me-1"></i>Search
+            </button>
+        </div>
+    </div>
+</form>

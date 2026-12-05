@@ -1,0 +1,60 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<c:set var="vxMenuLinks">
+    <div class="vx-dash-nav-label">Platform Admin</div>
+    <nav class="nav flex-column gap-1 vx-dash-nav mb-3">
+        <a class="nav-link ${param.active == 'dashboard' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/dashboard">
+            <i class="bi bi-speedometer2"></i><span>Overview</span>
+        </a>
+        <a class="nav-link ${param.active == 'users' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/users">
+            <i class="bi bi-people"></i><span>Users</span>
+        </a>
+        <a class="nav-link ${param.active == 'vendors' and param.statusFilter != 'PENDING' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/vendors">
+            <i class="bi bi-shop"></i><span>Vendors</span>
+        </a>
+        <a class="nav-link ${param.statusFilter == 'PENDING' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/vendors?status=PENDING">
+            <i class="bi bi-patch-check"></i><span>Vendor Approvals</span>
+        </a>
+        <a class="nav-link ${param.active == 'products' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/products">
+            <i class="bi bi-box-seam"></i><span>Products</span>
+        </a>
+        <a class="nav-link ${param.active == 'orders' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/orders">
+            <i class="bi bi-receipt"></i><span>Orders</span>
+        </a>
+        <a class="nav-link ${param.active == 'categories' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/categories">
+            <i class="bi bi-tags"></i><span>Categories</span>
+        </a>
+        <a class="nav-link ${param.active == 'reports' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/reports">
+            <i class="bi bi-bar-chart"></i><span>Reports</span>
+        </a>
+    </nav>
+    <div class="vx-dash-nav-label">Operations</div>
+    <nav class="nav flex-column gap-1 vx-dash-nav">
+        <a class="nav-link ${param.active == 'payments' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/payments">
+            <i class="bi bi-credit-card"></i><span>Payments</span>
+        </a>
+        <a class="nav-link ${param.active == 'delivery' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/delivery">
+            <i class="bi bi-truck"></i><span>Delivery Partners</span>
+        </a>
+        <a class="nav-link ${param.active == 'villages' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/villages">
+            <i class="bi bi-geo-alt"></i><span>Villages</span>
+        </a>
+        <a class="nav-link" href="${pageContext.request.contextPath}/vendor/services">
+            <i class="bi bi-tools"></i><span>Add Local Services</span>
+        </a>
+        <a class="nav-link ${param.active == 'profile' ? 'active' : ''}" href="${pageContext.request.contextPath}/profile">
+            <i class="bi bi-person"></i><span>Profile</span>
+        </a>
+    </nav>
+</c:set>
+
+<aside class="vx-dash-sidebar d-none d-lg-block">
+    <div class="vx-dash-sidebar-sticky">${vxMenuLinks}</div>
+</aside>
+<div class="offcanvas offcanvas-start d-lg-none" tabindex="-1" id="vxDashDrawer" aria-labelledby="vxDashDrawerLabel">
+    <div class="offcanvas-header border-bottom">
+        <h6 class="offcanvas-title fw-bold" id="vxDashDrawerLabel">Admin Console</h6>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">${vxMenuLinks}</div>
+</div>

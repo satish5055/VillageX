@@ -1,0 +1,74 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<c:set var="p" value="${requestScope.cardProduct}"/>
+<div class="card vx-product-card vx-hover-card h-100 overflow-hidden d-flex flex-column">
+    <a href="${pageContext.request.contextPath}/product?id=${p.productId}" class="text-decoration-none">
+        <div class="vx-product-img-wrap">
+            <c:choose>
+                <c:when test="${not empty p.primaryImagePath}">
+                    <img src="${pageContext.request.contextPath}/files/${fn:escapeXml(p.primaryImagePath)}"
+                         alt="${fn:escapeXml(p.productName)}" loading="lazy">
+                </c:when>
+                <c:otherwise>
+                    <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center text-success">
+                        <i class="bi bi-box-seam fs-1"></i>
+                    </div>
+                </c:otherwise>
+            </c:choose>
+            <c:if test="${p.discountPercent > 0}">
+                <span class="badge badge-vx-orange position-absolute top-0 end-0 m-2 shadow-sm">
+                    -<c:out value="${p.discountPercent}"/>% OFF
+                </span>
+            </c:if>
+        </div>
+    </a>
+    <div class="card-body d-flex flex-column p-3 flex-grow-1">
+        <div class="d-flex justify-content-between align-items-center gap-1 mb-2">
+            <span class="badge badge-vx-green small"><c:out value="${empty p.category ? 'Local' : p.category}"/></span>
+            <c:choose>
+                <c:when test="${p.stockQuantity > 0}">
+                    <small class="text-success fw-semibold"><i class="bi bi-check-circle-fill me-1"></i>In Stock</small>
+                </c:when>
+                <c:otherwise>
+                    <small class="text-danger fw-semibold">Out of Stock</small>
+                </c:otherwise>
+            </c:choose>
+        </div>
+        <h6 class="fw-bold mb-1">
+            <a class="text-decoration-none text-dark" href="${pageContext.request.contextPath}/product?id=${p.productId}">
+                <c:out value="${p.productName}"/>
+            </a>
+        </h6>
+        <div class="small muted mb-0">
+            <i class="bi bi-shop me-1 text-success"></i><c:out value="${p.business.businessName}"/>
+            <c:if test="${p.business.village != null}">
+                &middot; <c:out value="${p.business.village.villageName}"/>
+            </c:if>
+        </div>
+    </div>
+    <div class="vx-product-footer">
+        <div class="d-flex align-items-baseline gap-2 mb-2">
+            <span class="fs-5 fw-bold text-success tabular-nums">&#8377;<c:out value="${p.effectivePrice}"/></span>
+            <c:if test="${p.discountPercent > 0}">
+                <small class="text-decoration-line-through muted tabular-nums">&#8377;<c:out value="${p.price}"/></small>
+            </c:if>
+            <small class="muted ms-auto fw-medium"><c:out value="${p.unitLabel}"/></small>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="${pageContext.request.contextPath}/product?id=${p.productId}"
+               class="btn btn-outline-success btn-sm flex-grow-1">Details</a>
+            <c:if test="${p.stockQuantity > 0 and not empty sessionScope.userId and sessionScope.role == 'CUSTOMER'}">
+                <form method="post" action="${pageContext.request.contextPath}/customer/cart" class="m-0">
+                    <input type="hidden" name="csrfToken" value="${fn:escapeXml(sessionScope.csrfToken)}">
+                    <input type="hidden" name="action" value="add">
+                    <input type="hidden" name="productId" value="${p.productId}">
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="btn btn-success btn-sm" title="Add to Cart">
+                        <i class="bi bi-cart-plus"></i>
+                    </button>
+                </form>
+            </c:if>
+        </div>
+    </div>
+</div>

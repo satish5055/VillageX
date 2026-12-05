@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/villagex_db?createDatabaseIfNotExist=true&amp;sslMode=DISABLED&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=UTC</property>
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">CHANGE_ME</property>
+
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+        <property name="hibernate.hbm2ddl.auto">update</property>
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <mapping class="com.villagex.model.Village"/>
+        <mapping class="com.villagex.model.User"/>
+        <mapping class="com.villagex.model.Business"/>
+        <mapping class="com.villagex.model.VendorApplication"/>
+        <mapping class="com.villagex.model.ProductCategory"/>
+        <mapping class="com.villagex.model.Product"/>
+        <mapping class="com.villagex.model.ProductImage"/>
+        <mapping class="com.villagex.model.Wishlist"/>
+        <mapping class="com.villagex.model.Review"/>
+        <mapping class="com.villagex.model.Cart"/>
+        <mapping class="com.villagex.model.CartItem"/>
+        <mapping class="com.villagex.model.Address"/>
+        <mapping class="com.villagex.model.CustomerOrder"/>
+        <mapping class="com.villagex.model.OrderItem"/>
+        <mapping class="com.villagex.model.Payment"/>
+        <mapping class="com.villagex.model.DeliveryPartner"/>
+        <mapping class="com.villagex.model.Delivery"/>
+        <mapping class="com.villagex.model.Service"/>
+        <mapping class="com.villagex.model.ServiceBooking"/>
+        <mapping class="com.villagex.model.Job"/>
+        <mapping class="com.villagex.model.JobApplication"/>
+        <mapping class="com.villagex.model.CommunityPost"/>
+        <mapping class="com.villagex.model.Notification"/>
+    </session-factory>
+</hibernate-configuration>

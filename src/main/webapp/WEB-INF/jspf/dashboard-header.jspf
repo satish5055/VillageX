@@ -1,0 +1,52 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ page import="com.villagex.util.CsrfUtil" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<% CsrfUtil.ensureToken(request); %>
+<header class="vx-dash-header">
+    <div class="d-flex align-items-center justify-content-between gap-2">
+        <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-outline-light btn-sm d-lg-none" type="button"
+                    data-bs-toggle="offcanvas" data-bs-target="#vxDashDrawer"
+                    aria-controls="vxDashDrawer" aria-label="Open menu">
+                <i class="bi bi-list fs-5"></i>
+            </button>
+            <a class="d-flex align-items-center gap-2 text-white" href="${pageContext.request.contextPath}/home">
+                <span class="vx-brand-mark"><i class="bi bi-tree-fill"></i></span>
+                <span class="fw-bold fs-5 vx-heading">VillageX</span>
+            </a>
+            <span class="badge badge-vx-orange ms-1 d-none d-sm-inline-block">
+                <c:out value="${sessionScope.role}"/> WORKSPACE
+            </span>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+            <a class="btn btn-outline-light btn-sm d-none d-md-inline-flex align-items-center gap-1"
+               href="${pageContext.request.contextPath}/home">
+                <i class="bi bi-house"></i><span>Public Site</span>
+            </a>
+            <c:if test="${sessionScope.role == 'CUSTOMER'}">
+                <a class="btn btn-outline-light btn-sm position-relative"
+                   href="${pageContext.request.contextPath}/customer/cart" title="Shopping Cart">
+                    <i class="bi bi-cart3"></i>
+                    <c:if test="${requestScope.navCartCount > 0}">
+                        <span class="badge rounded-pill text-bg-warning text-dark ms-1"><c:out value="${requestScope.navCartCount}"/></span>
+                    </c:if>
+                </a>
+            </c:if>
+            <a class="btn btn-light btn-sm d-inline-flex align-items-center gap-1"
+               href="${pageContext.request.contextPath}/profile" title="My Profile">
+                <i class="bi bi-person-circle text-success"></i>
+                <span class="d-none d-sm-inline fw-semibold text-dark">
+                    <c:out value="${empty sessionScope.userName ? 'Profile' : sessionScope.userName}"/>
+                </span>
+            </a>
+            <form method="post" action="${pageContext.request.contextPath}/logout" class="d-inline m-0">
+                <input type="hidden" name="csrfToken" value="${fn:escapeXml(sessionScope.csrfToken)}">
+                <button type="submit" class="btn btn-vx-orange btn-sm">
+                    <i class="bi bi-box-arrow-right"></i><span class="d-none d-md-inline ms-1">Logout</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</header>

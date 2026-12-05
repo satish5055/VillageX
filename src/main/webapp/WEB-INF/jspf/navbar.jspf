@@ -1,0 +1,121 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ page import="com.villagex.util.CsrfUtil" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<% CsrfUtil.ensureToken(request); %>
+<c:set var="vxPath" value="${not empty requestScope['jakarta.servlet.forward.servlet_path'] ? requestScope['jakarta.servlet.forward.servlet_path'] : pageContext.request.servletPath}"/>
+<header class="vx-public-header">
+    <nav class="navbar navbar-expand-xl vx-public-nav">
+        <div class="container gap-2">
+            <!-- 1. VillageX Logo -->
+            <a class="navbar-brand d-flex align-items-center gap-2 me-2" href="${pageContext.request.contextPath}/home">
+                <span class="vx-brand-mark"><i class="bi bi-tree-fill"></i></span>
+                <span>VillageX</span>
+            </a>
+
+            <div class="d-flex align-items-center gap-2 d-xl-none ms-auto">
+                <a class="btn btn-outline-success btn-sm position-relative"
+                   href="${pageContext.request.contextPath}${empty sessionScope.userId ? '/login?next=/customer/cart' : (sessionScope.role == 'CUSTOMER' or sessionScope.role == 'ADMIN' ? '/customer/cart' : '/products')}"
+                   aria-label="Cart">
+                    <i class="bi bi-cart3"></i>
+                    <c:if test="${requestScope.navCartCount > 0}">
+                        <span class="badge rounded-pill text-bg-danger ms-1"><c:out value="${requestScope.navCartCount}"/></span>
+                    </c:if>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#vxPublicNav"
+                        aria-controls="vxPublicNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse" id="vxPublicNav">
+                <!-- 2. Core Public Links (One Consistent Navigation Bar) -->
+                <ul class="navbar-nav me-auto mb-2 mb-xl-0 gap-xl-1">
+                    <li class="nav-item">
+                        <a class="nav-link ${vxPath == '/home' or vxPath == '' or vxPath == '/index.jsp' ? 'active' : ''}"
+                           href="${pageContext.request.contextPath}/home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link ${vxPath == '/products' ? 'active' : ''}"
+                           href="${pageContext.request.contextPath}/products">Marketplace</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link ${vxPath == '/ecosystem/directory' ? 'active' : ''}"
+                           href="${pageContext.request.contextPath}/ecosystem/directory">Businesses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link ${vxPath == '/ecosystem/services' ? 'active' : ''}"
+                           href="${pageContext.request.contextPath}/ecosystem/services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link ${vxPath == '/ecosystem/agriculture' ? 'active' : ''}"
+                           href="${pageContext.request.contextPath}/ecosystem/agriculture">Agriculture</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link ${vxPath == '/about' ? 'active' : ''}"
+                           href="${pageContext.request.contextPath}/about">About Us</a>
+                    </li>
+                </ul>
+
+                <!-- 3. Search Bar -->
+                <form method="get" action="${pageContext.request.contextPath}/products"
+                      class="vx-search-pill me-xl-3 my-2 my-xl-0" role="search">
+                    <c:if test="${not empty sessionScope.selectedVillage}">
+                        <input type="hidden" name="village" value="${fn:escapeXml(sessionScope.selectedVillage)}">
+                    </c:if>
+                    <input class="form-control" type="search" name="q" value="${fn:escapeXml(param.q)}"
+                           placeholder="Search products, shops..." aria-label="Search marketplace">
+                    <button class="btn btn-success btn-sm" type="submit" aria-label="Search">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </form>
+
+                <!-- 4. Cart & Account Actions -->
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <a class="btn btn-outline-success btn-sm d-none d-xl-inline-flex align-items-center gap-1"
+                       href="${pageContext.request.contextPath}${empty sessionScope.userId ? '/login?next=/customer/cart' : (sessionScope.role == 'CUSTOMER' or sessionScope.role == 'ADMIN' ? '/customer/cart' : '/products')}">
+                        <i class="bi bi-cart3"></i><span>Cart</span>
+                        <c:if test="${requestScope.navCartCount > 0}">
+                            <span class="badge rounded-pill text-bg-danger ms-1"><c:out value="${requestScope.navCartCount}"/></span>
+                        </c:if>
+                    </a>
+
+                    <c:choose>
+                        <c:when test="${empty sessionScope.userId}">
+                            <a class="btn btn-outline-success btn-sm px-3" href="${pageContext.request.contextPath}/login">Login</a>
+                            <a class="btn btn-vx-orange btn-sm px-3" href="${pageContext.request.contextPath}/register">Signup</a>
+                        </c:when>
+                        <c:otherwise>
+                            <c:choose>
+                                <c:when test="${sessionScope.role == 'ADMIN'}">
+                                    <a class="btn btn-success btn-sm px-3" href="${pageContext.request.contextPath}/admin/dashboard">
+                                        <i class="bi bi-speedometer2 me-1"></i>Admin Panel
+                                    </a>
+                                </c:when>
+                                <c:when test="${sessionScope.role == 'VENDOR'}">
+                                    <a class="btn btn-success btn-sm px-3" href="${pageContext.request.contextPath}/vendor/dashboard">
+                                        <i class="bi bi-shop me-1"></i>Vendor Panel
+                                    </a>
+                                </c:when>
+                                <c:when test="${sessionScope.role == 'DELIVERY_PARTNER'}">
+                                    <a class="btn btn-success btn-sm px-3" href="${pageContext.request.contextPath}/delivery/dashboard">
+                                        <i class="bi bi-truck me-1"></i>Delivery Panel
+                                    </a>
+                                </c:when>
+                                <c:otherwise>
+                                    <a class="btn btn-success btn-sm px-3" href="${pageContext.request.contextPath}/customer/dashboard">
+                                        <i class="bi bi-grid me-1"></i>Dashboard
+                                    </a>
+                                </c:otherwise>
+                            </c:choose>
+                            <form method="post" action="${pageContext.request.contextPath}/logout" class="d-inline m-0">
+                                <input type="hidden" name="csrfToken" value="${fn:escapeXml(sessionScope.csrfToken)}">
+                                <button type="submit" class="btn btn-outline-danger btn-sm">Logout</button>
+                            </form>
+                        </c:otherwise>
+                    </c:choose>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>

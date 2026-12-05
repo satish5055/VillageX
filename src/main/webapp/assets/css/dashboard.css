@@ -1,0 +1,130 @@
+/* Scoped Dashboard Workspace Styles (Customer, Vendor, Admin, Delivery) */
+.vx-dash-header {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background: var(--vx-green-950);
+    color: #ffffff;
+    border-bottom: 3px solid var(--vx-green);
+    padding: 0.7rem 1rem;
+}
+
+.vx-dash-header a {
+    text-decoration: none;
+}
+
+.vx-dash-shell {
+    display: flex;
+    flex: 1 0 auto;
+    min-height: calc(100vh - 60px);
+}
+
+.vx-dash-sidebar {
+    width: 264px;
+    flex-shrink: 0;
+    background: #ffffff;
+    border-right: 1px solid var(--vx-border);
+    padding: 1.25rem 0.9rem;
+}
+
+.vx-dash-sidebar-sticky {
+    position: sticky;
+    top: 76px;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+}
+
+.vx-dash-nav .nav-link {
+    color: var(--vx-text);
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 10px;
+    padding: 0.62rem 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.vx-dash-nav .nav-link i {
+    font-size: 1rem;
+    color: var(--vx-muted);
+}
+
+.vx-dash-nav .nav-link:hover {
+    background: var(--vx-green-tint);
+    color: var(--vx-green-900);
+}
+
+.vx-dash-nav .nav-link:hover i {
+    color: var(--vx-green);
+}
+
+.vx-dash-nav .nav-link.active {
+    background: var(--vx-green);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(21, 128, 61, 0.22);
+}
+
+.vx-dash-nav .nav-link.active i {
+    color: #ffffff;
+}
+
+.vx-dash-nav-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--vx-muted);
+    padding: 0.35rem 0.9rem;
+}
+
+.vx-dash-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 1.75rem 1.75rem 2.5rem;
+    background: var(--vx-bg);
+}
+
+.vx-dash-titlebar {
+    background: #ffffff;
+    border: 1px solid var(--vx-border);
+    border-left: 5px solid var(--vx-green);
+    border-radius: var(--vx-radius);
+    padding: 1.25rem 1.5rem;
+    box-shadow: var(--vx-shadow-xs);
+    margin-bottom: 1.5rem;
+}
+
+/* KPI Cards */
+.vx-stat-card {
+    border-left: 4px solid var(--vx-green);
+    box-shadow: var(--vx-shadow-xs);
+}
+
+.vx-stat-card-orange {
+    border-left: 4px solid var(--vx-orange);
+}
+
+/* Reusable Notifications Panel */
+.vx-notif-item {
+    border: 1px solid var(--vx-border-soft);
+    background: #fbfdfc;
+    border-radius: 10px;
+    padding: 0.75rem 0.9rem;
+}
+
+.vx-notif-item.vx-notif-unread {
+    border-left: 4px solid var(--vx-orange);
+    background: #fffcf9;
+}
+
+@media (max-width: 991.98px) {
+    .vx-dash-main {
+        padding: 1.15rem 0.95rem 2rem;
+    }
+    .vx-dash-titlebar {
+        padding: 1rem 1.1rem;
+    }
+}
